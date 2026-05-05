@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 SystemFromScratch
+
+mainmenu "Demo Project Configuration"
+
+config DEMO_FEATURE
+    bool "Enable demo feature"
+    default n
+
+config DEMO_VALUE
+    int "Demo integer value"
+    default 0

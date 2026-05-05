@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 SystemFromScratch
+
+name: Build demo
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake \
+            kconfig-frontends \
+            libncurses-dev \
+            ninja-build
+
+      - name: Configure project
+        run: cmake -B build -G Ninja
+
+      - name: Build demo
+        run: ninja -C build
+
+      - name: Run demo and verify output
+        run: |
+          ./build/demo | tee demo-output.txt
+          grep -Fx "Feature enabled!" demo-output.txt
+          grep -Fx "Value: 45" demo-output.txt
